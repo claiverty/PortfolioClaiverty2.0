@@ -1,0 +1,73 @@
+:root {
+  color-scheme: light;
+  --fundo: #ffffff;
+  --superficie: var(--fundo);
+  --rebaixo: #ebe8e1;
+  --tinta: #121212;
+  --tinta-2: #383632;
+  --tinta-3: #595650;
+  --linha: #d7d7d5;
+  --acao: #121212;
+  --acao-texto: #f6f4ef;
+  --destaque: #4b4b49;
+  --foco: var(--destaque);
+
+  --vidro-brilho: #ffffff52;
+  --vidro-reflexo: #ffffff24;
+  --vidro-borda-topo: #ffffffdb;
+  --vidro-borda-lateral: #30271e14;
+  --vidro-borda-base: #30271e28;
+  --vidro-sombra: inset 0 1px 2px #ffffff9c, inset 0 -1px 2px #40362814, 0 4px 12px -8px #1212122e;
+  --vidro-card: #ffffffc4;
+
+  --fonte-titulo: "Archivo Variable", system-ui, sans-serif;
+  --fonte-texto: "Geist Variable", system-ui, sans-serif;
+  --fonte-legenda: "IBM Plex Mono", monospace;
+  --texto-legenda: 0.875rem;
+  --texto-corpo: 1rem;
+  --texto-projeto: clamp(1.75rem, 4vw, 3.5rem);
+  --texto-secao: clamp(2.25rem, 6vw, 5rem);
+  --texto-abertura: clamp(2.75rem, 9vw, 8rem);
+
+  --espaco-1: 0.25rem;
+  --espaco-2: 0.5rem;
+  --espaco-3: 0.75rem;
+  --espaco-4: 1rem;
+  --espaco-6: 1.5rem;
+  --espaco-8: 2rem;
+  --margem-pagina: clamp(1.25rem, 5vw, 5rem);
+  --espaco-secao: clamp(3.5rem, 9vw, 9rem);
+  --largura-pagina: 90rem;
+  --largura-leitura: 64ch;
+
+  --raio-midia: 0.75rem;
+  --raio-controle: 0.375rem;
+  --duracao-interacao: 160ms;
+}
+
+:root.dark {
+  color-scheme: dark;
+  --fundo: #121212;
+  --superficie: #1b1b1b;
+  --rebaixo: #222222;
+  --tinta: #fbf9f6;
+  --tinta-2: #dedbd6;
+  --tinta-3: #b6b3af;
+  --linha: #343434;
+  --acao: #fbf9f6;
+  --acao-texto: #121212;
+  --destaque: #d7d7d5;
+  --vidro-brilho: #ffffff21;
+  --vidro-reflexo: #ffffff08;
+  --vidro-borda-topo: #ffffff44;
+  --vidro-borda-lateral: #ffffff22;
+  --vidro-borda-base: #ffffff16;
+  --vidro-sombra: inset 0 1px 2px #ffffff20, inset 0 -1px 2px #0005, 0 4px 12px -8px #000c;
+  --vidro-card: #202020cc;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duracao-interacao: 0ms;
+  }
+}

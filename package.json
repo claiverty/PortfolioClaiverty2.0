@@ -1,0 +1,38 @@
+{
+  "name": "portfolio-claiverty",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/claiverty/PortfolioClaiverty2.0.git"
+  },
+  "keywords": [],
+  "author": "",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/claiverty/PortfolioClaiverty2.0/issues"
+  },
+  "homepage": "https://github.com/claiverty/PortfolioClaiverty2.0#readme",
+  "private": true,
+  "dependencies": {
+    "@fontsource-variable/archivo": "^5.3.1",
+    "@fontsource-variable/geist": "^5.3.1",
+    "@fontsource/ibm-plex-mono": "^5.3.2",
+    "@fontsource/instrument-serif": "^5.3.1",
+    "@sohumsuthar/liquid-glass": "^3.1.0",
+    "corner-smoothing": "^0.1.5",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.4"
+  }
+}

@@ -1,0 +1,49 @@
+.intro-photo {
+  position: absolute;
+  z-index: 4;
+  width: min(100%, clamp(18rem, 40vw, 34rem));
+  inset: 0 auto 0 50%;
+  transform: translateX(-50%);
+  overflow: hidden;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.portrait-mask-defs,
+.portrait-images,
+.portrait-base,
+.portrait-base img,
+.portrait-reveal,
+.portrait-canvas,
+.portrait-reveal img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.portrait-base img, .portrait-reveal img {
+  object-fit: contain;
+  object-position: center bottom;
+}
+
+.portrait-base img, .portrait-reveal img {
+  transform: scale(var(--portrait-zoom, 1));
+  transform-origin: center bottom;
+}
+
+.portrait-canvas[data-ready="true"] + img { opacity: 0; }
+
+.portrait-base { mask: var(--portrait-base-mask); }
+.portrait-reveal { mask: var(--portrait-reveal-mask); }
+
+.intro-photo[aria-pressed="true"] .portrait-base { opacity: 0; }
+.intro-photo[aria-pressed="true"] .portrait-reveal { mask: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .intro-photo[aria-pressed="false"] .portrait-base { mask: none; }
+  .intro-photo[aria-pressed="false"] .portrait-reveal { opacity: 0; }
+}

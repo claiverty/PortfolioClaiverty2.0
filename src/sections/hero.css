@@ -1,0 +1,141 @@
+.intro {
+  position: relative;
+  background: var(--fundo);
+  overflow: hidden;
+  text-align: center;
+  padding-top: clamp(2.4rem, 5.3vw, 5.2rem);
+}
+
+.intro-inversion {
+  position: fixed;
+  z-index: 3;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  mix-blend-mode: difference;
+  clip-path: inset(0 0 var(--brush-bottom, 0px));
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro-inversion { display: none; }
+}
+
+.intro-copy {
+  position: relative;
+  padding-inline: 1rem;
+}
+
+.intro h1 {
+  font: 400 clamp(3rem, 5.6vw, 5.9rem)/.94 "Instrument Serif", Georgia, serif;
+  letter-spacing: -.032em;
+  -webkit-text-stroke: .012em currentColor;
+  text-wrap: balance;
+}
+
+.intro h1 em { font-weight: 400; }
+.intro-role {
+  margin-top: clamp(.85rem, 1.5vw, 1.45rem);
+  font: italic 400 clamp(2.2rem, 4.8vw, 5.05rem)/.9 "Instrument Serif", Georgia, serif;
+  letter-spacing: -.035em;
+  text-wrap: balance;
+}
+.intro-description { margin: .55rem auto 0; max-width: 49ch; text-wrap: balance; color: var(--tinta-3); }
+
+.intro-actions {
+  position: relative;
+  z-index: 6;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .6rem;
+  margin-top: 1.15rem;
+}
+
+.intro-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .45rem;
+  min-height: 2.75rem;
+  padding: .66rem 1.05rem;
+  border-radius: 999px;
+  color: var(--acao-texto);
+  font-size: .875rem;
+  font-weight: 560;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color var(--duracao-interacao) ease, color var(--duracao-interacao) ease;
+}
+
+.intro-action:not(.intro-action-secondary) {
+  --vidro-controle-fundo: #080808;
+  --vidro-controle-opacidade: 100%;
+  --vidro-brilho: #ffffff19;
+  --vidro-reflexo: #ffffff08;
+  color: #fff;
+}
+
+.intro-action:not(.intro-action-secondary):hover {
+  --vidro-controle-fundo: #181818;
+}
+
+:root.dark .intro-action:not(.intro-action-secondary) {
+  --vidro-controle-fundo: #fff;
+  color: #080808;
+}
+
+:root.dark .intro-action:not(.intro-action-secondary):hover {
+  --vidro-controle-fundo: #ecebe8;
+}
+
+.intro-action-secondary { color: var(--tinta); }
+
+.intro-art {
+  position: relative;
+  width: min(100%, 62rem);
+  height: clamp(23rem, 36vw, 34rem);
+  margin: 0 auto;
+}
+
+.intro-note.glass-surface {
+  position: absolute;
+  z-index: 6;
+  min-width: 9.3rem;
+  --lg-radius: 1.15rem;
+  --lg-blur: 3px;
+  transform: perspective(650px) rotateX(var(--eixo-x)) rotateY(var(--eixo-y)) rotateZ(var(--inclinacao));
+  transition: transform var(--duracao-interacao) ease;
+}
+
+.intro-note > .liquid-glass-tint { background: var(--vidro-card); }
+.intro-note a { display: grid; gap: .3rem; padding: .9rem 1rem; text-align: left; text-decoration: none; }
+.intro-note a:focus-visible { outline-offset: -4px; border-radius: .8rem; }
+.intro-note:is(:hover, :focus-within) { transform: perspective(650px) translateY(-4px) rotateZ(var(--inclinacao)); }
+.intro-note a > span { font-size: .72rem; color: var(--tinta-3); }
+.intro-note strong { display: flex; justify-content: space-between; gap: 1rem; font-size: .95rem; }
+.intro-note strong span { color: var(--destaque); }
+.intro-note-project { --inclinacao: -8deg; --eixo-x: 9deg; --eixo-y: 15deg; top: 29%; left: 16%; }
+.intro-note-experience { --inclinacao: 7deg; --eixo-x: -10deg; --eixo-y: -15deg; top: 56%; right: 15%; }
+.intro-location { position: absolute; z-index: 1; bottom: 1.4rem; left: 3%; }
+
+@media (max-width: 620px) {
+  .intro h1 {
+    font-size: clamp(2.15rem, 10.4vw, 3.85rem);
+    line-height: 1;
+    white-space: nowrap;
+  }
+  .intro-description { font-size: .9rem; }
+  .intro-art { height: 23rem; }
+  .intro-note.glass-surface { min-width: 0; }
+  .intro-note a { padding: .58rem .64rem; }
+  .intro-note strong { font-size: .76rem; gap: .45rem; }
+  .intro-note a > span { font-size: .62rem; }
+  .intro-note-project { left: 3%; top: 33%; }
+  .intro-note-experience { right: 3%; top: 62%; }
+  .intro-location { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro-note:is(:hover, :focus-within) { transform: perspective(650px) rotateX(var(--eixo-x)) rotateY(var(--eixo-y)) rotateZ(var(--inclinacao)); }
+}
