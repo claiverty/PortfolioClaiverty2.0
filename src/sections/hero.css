@@ -126,7 +126,7 @@
     white-space: nowrap;
   }
   .intro-description { font-size: .9rem; }
-  .intro-art { height: 23rem; }
+  .intro-art { height: 26.5rem; margin-top: -.9rem; }
   .intro-note.glass-surface { min-width: 0; }
   .intro-note a { padding: .58rem .64rem; }
   .intro-note strong { font-size: .76rem; gap: .45rem; }

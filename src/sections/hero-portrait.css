@@ -47,3 +47,7 @@
   .intro-photo[aria-pressed="false"] .portrait-base { mask: none; }
   .intro-photo[aria-pressed="false"] .portrait-reveal { opacity: 0; }
 }
+
+@media (max-width: 620px) {
+  .intro-photo { width: min(100%, 19.5rem); }
+}
