@@ -10,15 +10,6 @@ type HeroPortraitProps = {
   aperture: RefObject<SVGPathElement | null>;
 };
 
-function CostumeCutouts() {
-  return (
-    <svg className="portrait-cutouts" viewBox="0 0 236 420" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
-      <path d="M80 253 70 237 68 216 71 195 68 179 76 159 80 145 95 128 115 117 135 111 151 115 160 120 153 128 134 131 113 140 96 162 87 206 89 242Z" />
-      <path d="M8 414 13 393 20 373 24 350 32 328 35 311 48 294 66 282 74 270 88 272 82 293 62 317 48 361 37 398 26 419Z" />
-    </svg>
-  );
-}
-
 export function HeroPortrait({ portrait, aperture }: HeroPortraitProps) {
   const id = useId();
   const { theme } = useTheme();
@@ -98,11 +89,9 @@ export function HeroPortrait({ portrait, aperture }: HeroPortraitProps) {
       </svg>
       <span className="portrait-images" aria-hidden="true">
         <span className="portrait-base">
-          {theme === 'dark' && <CostumeCutouts />}
           <img src={baseImage} alt="" draggable="false" fetchPriority="high" />
         </span>
         <span className="portrait-reveal">
-          {theme === 'light' && <CostumeCutouts />}
           <canvas ref={canvas} className="portrait-canvas" />
           <img ref={source} src={revealImage} alt="" draggable="false" />
         </span>
