@@ -37,6 +37,23 @@
 
 .portrait-canvas[data-ready="true"] + img { opacity: 0; }
 
+.portrait-cutouts {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: scale(var(--portrait-zoom, 1));
+  transform-origin: center bottom;
+  fill: #ff1739;
+  opacity: .9;
+  pointer-events: none;
+}
+
+:root.dark .portrait-cutouts {
+  fill: #e82d47;
+  opacity: .62;
+}
+
 .portrait-base { mask: var(--portrait-base-mask); }
 .portrait-reveal { mask: var(--portrait-reveal-mask); }
 
