@@ -28,7 +28,7 @@ export const copy = {
     back: 'Todos os projetos', flow: 'Fluxo do produto', next: 'Próximo projeto', skip: 'Ir para o conteúdo',
     hub: 'Agentes, copilotos e processamento de documentos com IA em produção.',
     founder: 'Fundador e Desenvolvedor de Software', studio: 'Desenvolvimento de produtos e sistemas para clientes, da arquitetura à produção.',
-    bio: 'Sou engenheiro de software e IA e atuo da definição da arquitetura à operação. Minha atuação reúne desenvolvimento de produtos, integrações e automação de processos.',
+    bio: 'Sou engenheiro de software e IA, atuo da definição da arquitetura à operação. Minha atuação reúne desenvolvimento de produtos, integrações e automação de processos.',
     contactTitle: 'Vamos conversar?', location: 'Brasília, Brasil',
   },
   en: {
