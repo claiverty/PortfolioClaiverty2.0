@@ -10,6 +10,7 @@
   --acao: #121212;
   --acao-texto: #f6f4ef;
   --destaque: #4b4b49;
+  --aranhaverso: #ff162c;
   --foco: var(--destaque);
 
   --vidro-brilho: #ffffff52;
@@ -56,7 +57,8 @@
   --linha: #343434;
   --acao: #fbf9f6;
   --acao-texto: #121212;
-  --destaque: #d7d7d5;
+  --destaque: var(--aranhaverso);
+  --foco: #ff3548;
   --vidro-brilho: #ffffff21;
   --vidro-reflexo: #ffffff08;
   --vidro-borda-topo: #ffffff44;

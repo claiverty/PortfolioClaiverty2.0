@@ -111,6 +111,11 @@ html { scroll-padding-top: var(--altura-header, 5rem); }
 }
 .header-language:hover { color: var(--tinta); }
 
+:root.dark .header-section-marker > span,
+:root.dark .header-language [data-active="true"]::after {
+  background: var(--destaque);
+}
+
 @media (prefers-reduced-transparency: reduce) {
   .header-glass { background: var(--vidro-controle-fundo, var(--fundo)); -webkit-backdrop-filter: none; backdrop-filter: none; }
 }
@@ -130,6 +135,9 @@ html { scroll-padding-top: var(--altura-header, 5rem); }
 
 .header-theme:is(:hover, :focus-visible),
 .header-theme[aria-pressed="true"] { color: var(--tinta); }
+
+:root:not(.dark) .header-theme:is(:hover, :focus-visible) { color: var(--aranhaverso); }
+:root.dark .header-theme[aria-pressed="true"] { color: var(--destaque); }
 
 .header-theme:is(:hover, :focus-visible) { background-color: var(--rebaixo); }
 .header-theme:focus-visible { outline: 2px solid var(--foco); outline-offset: 2px; }

@@ -32,7 +32,7 @@ img { display: block; max-width: 100%; }
 .arrow { color: var(--destaque); font-size: 1.5rem; }
 .experience { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; padding-block: 1.5rem; border-top: 1px solid var(--linha); }
 .experience p { margin-block: .4rem; }
-.about p, .case-body { max-width: var(--largura-leitura); font-size: clamp(1.1rem, 2vw, 1.45rem); }
+.case-body { max-width: var(--largura-leitura); font-size: clamp(1.1rem, 2vw, 1.45rem); }
 .email { font-size: clamp(1rem, 3vw, 1.7rem); overflow-wrap: anywhere; }
 .socials { display: flex; gap: 1.5rem; margin-top: 2rem; }
 .case { display: grid; justify-items: start; gap: var(--espaco-8); }

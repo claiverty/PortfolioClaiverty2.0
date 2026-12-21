@@ -2,13 +2,12 @@ import { ProjectMedia } from '../components/ProjectMedia';
 import { projects } from '../content';
 import { lang, route, t } from '../lib/site';
 import { Hero } from '../sections/Hero';
+import { About } from '../sections/About';
 
 export function Home() {
   return <>
     <Hero />
-    <section className="section wrap about" id="sobre" aria-labelledby="about-title">
-      <h2 id="about-title">{t.about}<span>.</span></h2><p>{t.bio}</p>
-    </section>
+    <About />
     <section className="section wrap" id="experiencia" aria-labelledby="experience-title">
       <h2 id="experience-title">{t.experience}<span>.</span></h2>
       <article className="experience"><h3>Acelera Hub</h3><div><strong>AI Engineer</strong><p>{t.hub}</p></div></article>

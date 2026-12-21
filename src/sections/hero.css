@@ -75,6 +75,7 @@
 }
 
 .intro-profiles a:is(:hover, :focus-visible) { color: var(--tinta); }
+:root.dark .intro-profiles a:is(:hover, :focus-visible) { color: var(--foco); }
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .intro-profiles a:hover { transform: translateY(-2px); }

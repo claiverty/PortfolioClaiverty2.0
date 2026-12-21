@@ -28,7 +28,7 @@ export const copy = {
     back: 'Todos os projetos', flow: 'Fluxo do produto', next: 'Próximo projeto', skip: 'Ir para o conteúdo',
     hub: 'Agentes, copilotos e processamento de documentos com IA em produção.',
     founder: 'Fundador e Desenvolvedor de Software', studio: 'Desenvolvimento de produtos e sistemas para clientes, da arquitetura à produção.',
-    bio: 'Trabalho com engenharia de software e IA, da definição de arquitetura à operação. Minha atuação reúne desenvolvimento de produtos, integrações e automação de processos.',
+    bio: 'Sou engenheiro de software e IA e atuo da definição da arquitetura à operação. Minha atuação reúne desenvolvimento de produtos, integrações e automação de processos.',
     contactTitle: 'Vamos conversar?', location: 'Brasília, Brasil',
   },
   en: {
@@ -37,7 +37,7 @@ export const copy = {
     back: 'All projects', flow: 'Product workflow', next: 'Next project', skip: 'Skip to content',
     hub: 'Production AI agents, copilots, and document processing.',
     founder: 'Founder & Software Developer', studio: 'Product and client systems development, from architecture to production.',
-    bio: 'I work across software and AI engineering, from architecture to operations. My work spans product development, integrations, and process automation.',
+    bio: 'I’m a software and AI engineer working from architecture to operations. My work spans product development, integrations, and process automation.',
     contactTitle: 'Let’s talk', location: 'Brasília, Brazil',
   },
 };
