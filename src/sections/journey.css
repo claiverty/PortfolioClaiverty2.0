@@ -135,7 +135,7 @@
 }
 
 
-.journey-study .journey-category {
+.journey-work .journey-category {
   --vidro-controle-fundo: #080808;
   --vidro-controle-opacidade: 100%;
   --vidro-brilho: #ffffff19;
@@ -143,7 +143,12 @@
   color: #fff;
 }
 
-:root.dark .journey-study .journey-category {
+:root.dark .journey-work .journey-category {
   --vidro-controle-fundo: var(--destaque);
   color: #080808;
+}
+
+.journey-freelance .journey-category {
+  --vidro-controle-fundo: color-mix(in srgb, var(--fundo) 80%, var(--tinta));
+  --vidro-controle-opacidade: 100%;
 }

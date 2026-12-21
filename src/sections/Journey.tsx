@@ -9,9 +9,9 @@ const entries = [
     en: { date: 'Jul 2026 — Present', role: 'Software Engineer', description: ["Developed and delivered 27 digital projects and 3 internal products.", "Built systems, APIs, integrations and AI-powered automations.", "Built DigiBusca end to end, including AI agents and lead management."] },
   },
   {
-    name: 'Comercial Sagarana', type: 'work',
-    pt: { date: 'Mai/2026 — Jun/2026', role: 'Desenvolvedor de Software · Freelancer', description: ["Desenvolvi um sistema para gestão de vendas, ofertas e fechamentos.", "Criei um dashboard para acompanhar o faturamento e os fechamentos.", "Integrações contribuíram para aumentos mensais de 40% nas ligações e 22% nas solicitações de rota."] },
-    en: { date: 'May 2026 — Jun 2026', role: 'Software Developer · Freelance', description: ["Developed a system for managing sales, promotions and closings.", "Built a dashboard to track revenue and sales closings.", "Integrations contributed to monthly increases of 40% in calls and 22% in direction requests."] },
+    name: 'Comercial Sagarana', type: 'freelance',
+    pt: { date: 'Mai/2026 — Jun/2026', role: 'Desenvolvedor de Software', description: ["Desenvolvi um sistema para gestão de vendas, ofertas e fechamentos.", "Criei um dashboard para acompanhar o faturamento e os fechamentos.", "Integrações contribuíram para aumentos mensais de 40% nas ligações e 22% nas solicitações de rota."] },
+    en: { date: 'May 2026 — Jun 2026', role: 'Software Developer', description: ["Developed a system for managing sales, promotions and closings.", "Built a dashboard to track revenue and sales closings.", "Integrations contributed to monthly increases of 40% in calls and 22% in direction requests."] },
   },
   {
     name: 'Acelera Hub', type: 'work',
@@ -24,9 +24,9 @@ const entries = [
     en: { date: 'Jul 2024 — Dec 2026', role: 'Systems Analysis and Development', description: ["Software engineering and architecture, algorithms and data structures.", "Databases, information security and software quality."] },
   },
   {
-    name: 'Freelancer', type: 'work',
-    pt: { date: 'Set/2022 — Out/2025', role: 'Desenvolvedor de Software', description: ["Desenvolvimento de aplicações full stack e APIs REST com React, TypeScript e Node.js.", "Modelagem e integração de bancos PostgreSQL, com autenticação e controle de acesso.", "Levantamento de requisitos, entrega e manutenção de sistemas para clientes."] },
-    en: { date: 'Sep 2022 — Oct 2025', role: 'Software Developer', description: ["Built full-stack applications and REST APIs with React, TypeScript and Node.js.", "Modeled and integrated PostgreSQL databases with authentication and access control.", "Gathered requirements, delivered and maintained client systems."] },
+    name: 'FSA Sistemas', type: 'freelance',
+    pt: { date: 'Set/2022 — Out/2025', role: 'Desenvolvedor Web', description: ["Desenvolvimento de aplicações full stack e APIs REST com React, TypeScript e Node.js.", "Modelagem e integração de bancos PostgreSQL, com autenticação e controle de acesso.", "Levantamento de requisitos, entrega e manutenção de sistemas para clientes."] },
+    en: { date: 'Sep 2022 — Oct 2025', role: 'Web Developer', description: ["Built full-stack applications and REST APIs with React, TypeScript and Node.js.", "Modeled and integrated PostgreSQL databases with authentication and access control.", "Gathered requirements, delivered and maintained client systems."] },
   },
   {
     name: 'OneBitCode', type: 'study',
@@ -38,6 +38,7 @@ const entries = [
 const groups = [
   { type: 'study', label: lang === 'pt' ? 'Estudo' : 'Education' },
   { type: 'work', label: lang === 'pt' ? 'Trabalho' : 'Work' },
+  { type: 'freelance', label: lang === 'pt' ? 'Freelancer' : 'Freelance' },
 ] as const;
 
 export function Journey() {
@@ -65,7 +66,7 @@ export function Journey() {
                 <h3>{name}</h3>
                 <p className="journey-role">{entry[lang].role}</p>
                 {name === 'OneBitCode' && <p className="journey-description">{entry[lang].description[0]}</p>}
-                {type === 'work' && (
+                {type !== 'study' && (
                   <ul className="journey-description">
                     {entry[lang].description.map((detail) => <li key={detail}>{detail}</li>)}
                   </ul>

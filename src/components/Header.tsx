@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { home, lang, otherLang, otherUrl, project, t } from '../lib/site';
 import { useTheme } from '../lib/theme';
+import { saveLanguageScroll, restoreLanguageScroll } from '../lib/language-scroll';
 import './header.css';
 
 const links = [
@@ -22,6 +23,8 @@ export function Header() {
   const navRef = useRef<HTMLElement>(null);
   const [dotX, setDotX] = useState(0);
   const navigationLabel = lang === 'pt' ? 'Navegação principal' : 'Main navigation';
+
+  useLayoutEffect(restoreLanguageScroll, []);
 
   useEffect(() => {
     const header = headerRef.current;
@@ -111,6 +114,11 @@ export function Header() {
         <a
           className="header-language header-glass"
           href={otherUrl}
+          onClick={(event) => {
+            if (!event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
+              saveLanguageScroll(event.currentTarget.href);
+            }
+          }}
           hrefLang={otherLang === 'pt' ? 'pt-BR' : 'en'}
           aria-label={lang === 'pt' ? 'Mudar idioma para inglês' : 'Switch language to Brazilian Portuguese'}
         >
