@@ -1,12 +1,18 @@
 import { useEffect, useId, useRef } from 'react';
 import { createPortal } from 'react-dom';
+import { Download, Github, Linkedin, MapPin } from 'lucide-react';
 import '@fontsource/instrument-serif/400.css';
 import '@fontsource/instrument-serif/400-italic.css';
-import { GlassSurface } from '../components/GlassSurface';
-import { lang, route, t } from '../lib/site';
+import { lang, t } from '../lib/site';
 import { useTheme } from '../lib/theme';
 import { HeroPortrait, portraitZoom } from './HeroPortrait';
 import './hero.css';
+
+const profileLinks = [
+  { label: 'GitHub', href: 'https://github.com/claiverty', icon: Github },
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/claiverty/', icon: Linkedin },
+  { label: lang === 'pt' ? 'Currículo' : 'Résumé', href: '/cv/claiverty.pdf', icon: Download },
+];
 
 const brushLife = 750;
 const brushSpacing = 7;
@@ -173,7 +179,7 @@ export function Hero() {
   function moveLens(event: PointerEvent) {
     if (event.pointerType !== 'mouse' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const hovered = event.target instanceof Element ? event.target : null;
-    if (hovered?.closest('a, button:not(.intro-photo)')) {
+    if (hovered?.closest('a, button:not(.intro-photo), .intro-profiles')) {
       closeLens();
       return;
     }
@@ -218,35 +224,32 @@ export function Hero() {
         </svg>,
         document.body,
       )}
-      <div className="intro-copy">
+      <div className="intro-layout wrap">
         <h1 id="intro-title">Claiverty <em>Rodrigues</em></h1>
-        <p className="intro-role">{t.role}</p>
-        <p className="intro-description">{t.intro}</p>
-        <div className="intro-actions">
-          <a className="intro-action header-glass" href="#contato">
-            {lang === 'pt' ? 'Falar comigo' : 'Get in touch'}
-          </a>
-          <a className="intro-action intro-action-secondary header-glass" href="#projetos">
-            {t.explore} <span aria-hidden="true">↓</span>
-          </a>
+        <div className="intro-art">
+          <HeroPortrait key={theme} portrait={portrait} aperture={aperture} />
         </div>
-      </div>
-
-      <div className="intro-art">
-        <HeroPortrait key={theme} portrait={portrait} aperture={aperture} />
-        <GlassSurface className="intro-note intro-note-project" variant="clear">
-          <a href={route('digibusca')}>
-            <span>{lang === 'pt' ? 'Projeto em destaque' : 'Featured project'}</span>
-            <strong>DigiBusca <span aria-hidden="true">↗</span></strong>
-          </a>
-        </GlassSurface>
-        <GlassSurface className="intro-note intro-note-experience" variant="clear">
-          <a href="#experiencia">
-            <span>{t.experience}</span>
-            <strong>AI Engineer <span aria-hidden="true">↘</span></strong>
-          </a>
-        </GlassSurface>
-        <span className="intro-location mono">{t.location}</span>
+        <div className="intro-copy">
+          <p className="intro-role">{t.role}</p>
+          <p className="intro-description">{t.intro}</p>
+          <div className="intro-actions">
+            <a className="intro-action header-glass" href="#contato">
+              {lang === 'pt' ? 'Entrar em contato' : 'Get in touch'}
+            </a>
+            <a className="intro-action intro-action-secondary header-glass" href="#projetos">
+              {t.explore} <span aria-hidden="true">↓</span>
+            </a>
+          </div>
+          <div className="intro-profiles mono">
+            <span><MapPin size={16} aria-hidden="true" />{t.location}</span>
+            {profileLinks.map(({ label, href, icon: Icon }) => (
+              <a key={label} href={href}>
+                <Icon size={16} aria-hidden="true" />
+                {label}
+              </a>
+            ))}
+          </div>
+        </div>
       </div>
     </section>
   );

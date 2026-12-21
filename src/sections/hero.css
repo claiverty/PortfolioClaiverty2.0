@@ -2,8 +2,6 @@
   position: relative;
   background: var(--fundo);
   overflow: hidden;
-  text-align: center;
-  padding-top: clamp(2.4rem, 5.3vw, 5.2rem);
 }
 
 .intro-inversion {
@@ -21,36 +19,68 @@
   .intro-inversion { display: none; }
 }
 
-.intro-copy {
+.intro-layout {
   position: relative;
-  padding-inline: 1rem;
+  display: grid;
+  justify-items: center;
+  padding-block: clamp(1.6rem, 5svh, 4rem) clamp(2.25rem, 5svh, 4rem);
+  text-align: center;
 }
 
 .intro h1 {
-  font: 400 clamp(3rem, 5.6vw, 5.9rem)/.94 "Instrument Serif", Georgia, serif;
-  letter-spacing: -.032em;
+  font: 400 clamp(3.75rem, 10vw, 10rem)/.86 "Instrument Serif", Georgia, serif;
+  letter-spacing: -.052em;
   -webkit-text-stroke: .012em currentColor;
-  text-wrap: balance;
 }
 
 .intro h1 em { font-weight: 400; }
+.intro-copy { min-width: 0; padding-top: clamp(1rem, 2.6svh, 1.6rem); }
 .intro-role {
-  margin-top: clamp(.85rem, 1.5vw, 1.45rem);
-  font: italic 400 clamp(2.2rem, 4.8vw, 5.05rem)/.9 "Instrument Serif", Georgia, serif;
+  font: italic 400 clamp(2rem, 4vw, 4rem)/.95 "Instrument Serif", Georgia, serif;
   letter-spacing: -.035em;
-  text-wrap: balance;
 }
-.intro-description { margin: .55rem auto 0; max-width: 49ch; text-wrap: balance; color: var(--tinta-3); }
+.intro-description { margin: .7rem auto 0; max-width: 44ch; color: var(--tinta-3); }
 
-.intro-actions {
+.intro-actions,
+.intro-profiles {
   position: relative;
   z-index: 6;
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   justify-content: center;
-  gap: .6rem;
-  margin-top: 1.15rem;
 }
+
+.intro-actions {
+  gap: .6rem;
+  margin-top: clamp(.85rem, 3svh, 1.5rem);
+}
+
+.intro-profiles {
+  margin-top: clamp(1rem, 4svh, 2.5rem);
+  gap: .75rem clamp(.75rem, 1.6vw, 1.5rem);
+}
+
+.intro-profiles a, .intro-profiles > span {
+  display: inline-flex;
+  align-items: center;
+  gap: .3rem;
+}
+
+.intro-profiles a {
+  padding: .26rem .42rem;
+  border-radius: 999px;
+  text-decoration: none;
+  transition: color var(--duracao-interacao) ease, transform var(--duracao-interacao) ease;
+}
+
+.intro-profiles a:is(:hover, :focus-visible) { color: var(--tinta); }
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .intro-profiles a:hover { transform: translateY(-2px); }
+}
+
+body:has(.intro-profiles:hover) > .intro-inversion { opacity: 0; }
 
 .intro-action {
   display: inline-flex;
@@ -65,7 +95,8 @@
   font-weight: 560;
   text-decoration: none;
   white-space: nowrap;
-  transition: background-color var(--duracao-interacao) ease, color var(--duracao-interacao) ease;
+  transition: background-color var(--duracao-interacao) ease,
+    box-shadow var(--duracao-interacao) ease, transform var(--duracao-interacao) ease;
 }
 
 .intro-action:not(.intro-action-secondary) {
@@ -91,51 +122,50 @@
 
 .intro-action-secondary { color: var(--tinta); }
 
+.intro-action-secondary span { transition: transform var(--duracao-interacao) ease; }
+
+@media (hover: hover) {
+  .intro-action:hover {
+    box-shadow: var(--vidro-sombra), 0 5px 14px -7px color-mix(in srgb, var(--tinta) 35%, transparent);
+  }
+
+  .intro-action-secondary:hover {
+    --vidro-controle-fundo: color-mix(in srgb, var(--fundo) 89%, var(--tinta));
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .intro-action:hover { transform: translateY(-2px); }
+  .intro-action-secondary:hover span { transform: translateY(2px); }
+}
+
 .intro-art {
   position: relative;
-  width: min(100%, 62rem);
-  height: clamp(23rem, 36vw, 34rem);
-  margin: 0 auto;
+  width: min(100%, 36rem);
+  height: clamp(23rem, 53svh, 35rem);
+  margin-top: clamp(-2.75rem, -3vw, -1.25rem);
 }
 
-.intro-note.glass-surface {
-  position: absolute;
-  z-index: 6;
-  min-width: 9.3rem;
-  --lg-radius: 1.15rem;
-  --lg-blur: 3px;
-  transform: perspective(650px) rotateX(var(--eixo-x)) rotateY(var(--eixo-y)) rotateZ(var(--inclinacao));
-  transition: transform var(--duracao-interacao) ease;
-}
-
-.intro-note > .liquid-glass-tint { background: var(--vidro-card); }
-.intro-note a { display: grid; gap: .3rem; padding: .9rem 1rem; text-align: left; text-decoration: none; }
-.intro-note a:focus-visible { outline-offset: -4px; border-radius: .8rem; }
-.intro-note:is(:hover, :focus-within) { transform: perspective(650px) translateY(-4px) rotateZ(var(--inclinacao)); }
-.intro-note a > span { font-size: .72rem; color: var(--tinta-3); }
-.intro-note strong { display: flex; justify-content: space-between; gap: 1rem; font-size: .95rem; }
-.intro-note strong span { color: var(--destaque); }
-.intro-note-project { --inclinacao: -8deg; --eixo-x: 9deg; --eixo-y: 15deg; top: 29%; left: 16%; }
-.intro-note-experience { --inclinacao: 7deg; --eixo-x: -10deg; --eixo-y: -15deg; top: 56%; right: 15%; }
-.intro-location { position: absolute; z-index: 1; bottom: 1.4rem; left: 3%; }
-
-@media (max-width: 620px) {
-  .intro h1 {
-    font-size: clamp(2.15rem, 10.4vw, 3.85rem);
-    line-height: 1;
-    white-space: nowrap;
+@media (max-width: 760px) {
+  .intro-layout {
+    min-height: calc(100dvh - var(--altura-header, 3.25rem));
+    align-content: center;
+    padding-block: 1.9rem 2.4rem;
   }
-  .intro-description { font-size: .9rem; }
-  .intro-art { height: 26.5rem; margin-top: -.9rem; }
-  .intro-note.glass-surface { min-width: 0; }
-  .intro-note a { padding: .58rem .64rem; }
-  .intro-note strong { font-size: .76rem; gap: .45rem; }
-  .intro-note a > span { font-size: .62rem; }
-  .intro-note-project { left: 3%; top: 33%; }
-  .intro-note-experience { right: 3%; top: 62%; }
-  .intro-location { display: none; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .intro-note:is(:hover, :focus-within) { transform: perspective(650px) rotateX(var(--eixo-x)) rotateY(var(--eixo-y)) rotateZ(var(--inclinacao)); }
+  .intro h1 { grid-row: 1; font-size: clamp(2.55rem, 11vw, 5rem); }
+  .intro-copy { display: contents; }
+  .intro-role {
+    grid-row: 2;
+    margin-top: .55rem;
+    font-size: clamp(1.8rem, 8vw, 3rem);
+  }
+  .intro-description { grid-row: 4; font-size: .95rem; }
+  .intro-actions { grid-row: 5; }
+  .intro-profiles { grid-row: 6; }
+  .intro-art {
+    grid-row: 3;
+    width: min(100%, 24rem);
+    height: clamp(15rem, 41svh, 23rem);
+    margin-top: 0;
+  }
 }

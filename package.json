@@ -26,6 +26,7 @@
     "@fontsource/instrument-serif": "^5.3.1",
     "@sohumsuthar/liquid-glass": "^3.1.0",
     "corner-smoothing": "^0.1.5",
+    "lucide-react": "0.468.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },

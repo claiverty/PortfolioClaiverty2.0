@@ -13,6 +13,9 @@ const links = [
 export function Header() {
   const { theme, toggleTheme } = useTheme();
   const themeLabel = lang === 'pt' ? 'Trocar tema' : 'Switch theme';
+  const themeHint = theme === 'dark'
+    ? (lang === 'pt' ? 'Voltar' : 'Back')
+    : (lang === 'pt' ? 'Aranhaverso' : 'Spider-Verse');
   const initialSection = project ? '#projetos' : '';
   const [active, setActive] = useState(initialSection);
   const headerRef = useRef<HTMLElement>(null);
@@ -128,7 +131,7 @@ export function Header() {
             <ellipse cx="12" cy="13.4" rx="2.8" ry="4" fill="currentColor" />
             <circle cx="12" cy="8.8" r="1.65" fill="currentColor" />
           </svg>
-          <span className="header-theme-hint" aria-hidden="true">{themeLabel}</span>
+          <span className="header-theme-hint header-glass" aria-hidden="true">{themeHint}</span>
         </button>
       </div>
       </div>

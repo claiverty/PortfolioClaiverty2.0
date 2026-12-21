@@ -3,7 +3,7 @@ import { lang } from '../lib/site';
 import { useTheme } from '../lib/theme';
 import './hero-portrait.css';
 
-export const portraitZoom = 1.22;
+export const portraitZoom = 1.4;
 
 type HeroPortraitProps = {
   portrait: RefObject<HTMLButtonElement | null>;

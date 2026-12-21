@@ -39,7 +39,8 @@ img { display: block; max-width: 100%; }
 .case .project-media { width: 100%; }
 .case-lead { max-width: var(--largura-leitura); font-size: 1.25rem; }
 @media (max-width: 600px) {
-  .projects, .experience { grid-template-columns: 1fr; }
+  .projects { grid-template-columns: minmax(0, 1fr); }
+  .experience { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
