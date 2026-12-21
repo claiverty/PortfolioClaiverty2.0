@@ -24,7 +24,7 @@ export const projects = [
 export const copy = {
   pt: {
     role: 'Engenheiro de Software e IA', intro: 'Construo sistemas, integrações e agentes de IA para automatizar operações.',
-    work: 'Projetos', experience: 'Experiência', about: 'Sobre', contact: 'Contato', view: 'Ver projeto', explore: 'Ver projetos',
+    work: 'Projetos', experience: 'Jornada', about: 'Sobre', contact: 'Contato', view: 'Ver projeto', explore: 'Ver projetos',
     back: 'Todos os projetos', flow: 'Fluxo do produto', next: 'Próximo projeto', skip: 'Ir para o conteúdo',
     hub: 'Agentes, copilotos e processamento de documentos com IA em produção.',
     founder: 'Fundador e Desenvolvedor de Software', studio: 'Desenvolvimento de produtos e sistemas para clientes, da arquitetura à produção.',
@@ -33,7 +33,7 @@ export const copy = {
   },
   en: {
     role: 'Software & AI Engineer', intro: 'I build software systems, integrations, and AI agents that automate business operations.',
-    work: 'Projects', experience: 'Experience', about: 'About', contact: 'Contact', view: 'View project', explore: 'View projects',
+    work: 'Projects', experience: 'Journey', about: 'About', contact: 'Contact', view: 'View project', explore: 'View projects',
     back: 'All projects', flow: 'Product workflow', next: 'Next project', skip: 'Skip to content',
     hub: 'Production AI agents, copilots, and document processing.',
     founder: 'Founder & Software Developer', studio: 'Product and client systems development, from architecture to production.',

@@ -2,7 +2,6 @@
   display: grid;
   justify-items: center;
   padding-block: clamp(4rem, 8vw, 7.5rem);
-  border-bottom: 1px solid var(--linha);
 }
 
 .about h2 {

@@ -3,16 +3,13 @@ import { projects } from '../content';
 import { lang, route, t } from '../lib/site';
 import { Hero } from '../sections/Hero';
 import { About } from '../sections/About';
+import { Journey } from '../sections/Journey';
 
 export function Home() {
   return <>
     <Hero />
     <About />
-    <section className="section wrap" id="experiencia" aria-labelledby="experience-title">
-      <h2 id="experience-title">{t.experience}<span>.</span></h2>
-      <article className="experience"><h3>Acelera Hub</h3><div><strong>AI Engineer</strong><p>{t.hub}</p></div></article>
-      <article className="experience"><h3>DigiUP</h3><div><strong>{t.founder}</strong><p>{t.studio}</p><a href={route('digibusca')}>DigiBusca ↗</a></div></article>
-    </section>
+    <Journey />
     <section className="work" id="projetos" aria-labelledby="work-title">
       <div className="wrap section">
         <header className="work-heading"><h2 id="work-title">{t.work}<span>.</span></h2><p className="mono">{lang === 'pt' ? 'Software e IA em produção' : 'Software and AI in production'}</p></header>

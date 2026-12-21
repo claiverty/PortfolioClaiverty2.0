@@ -26,12 +26,10 @@ img { display: block; max-width: 100%; }
 .workflow li { background: var(--superficie); border: 1px solid var(--linha); padding: .65rem .8rem; border-radius: var(--raio-controle); font-size: .9rem; }
 .media-image img { width: 100%; height: 100%; object-fit: cover; }
 .projects .media-image { aspect-ratio: 2 / 1; }
-.project-caption { display: flex; justify-content: space-between; align-items: center; padding-block: 1rem; border-bottom: 1px solid var(--linha); }
-.project-caption h3, .experience h3 { font-size: var(--texto-projeto); letter-spacing: -.055em; }
-.project-caption p, .experience p { color: var(--tinta-3); }
+.project-caption { display: flex; justify-content: space-between; align-items: center; padding-block: 1rem; }
+.project-caption h3 { font-size: var(--texto-projeto); letter-spacing: -.055em; }
+.project-caption p { color: var(--tinta-3); }
 .arrow { color: var(--destaque); font-size: 1.5rem; }
-.experience { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; padding-block: 1.5rem; border-top: 1px solid var(--linha); }
-.experience p { margin-block: .4rem; }
 .case-body { max-width: var(--largura-leitura); font-size: clamp(1.1rem, 2vw, 1.45rem); }
 .email { font-size: clamp(1rem, 3vw, 1.7rem); overflow-wrap: anywhere; }
 .socials { display: flex; gap: 1.5rem; margin-top: 2rem; }
@@ -40,7 +38,6 @@ img { display: block; max-width: 100%; }
 .case-lead { max-width: var(--largura-leitura); font-size: 1.25rem; }
 @media (max-width: 600px) {
   .projects { grid-template-columns: minmax(0, 1fr); }
-  .experience { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -59,10 +56,6 @@ img { display: block; max-width: 100%; }
 .project:first-child .project-link {
   display: flex;
   flex-direction: column-reverse;
-}
-.project:first-child .project-caption {
-  border-top: 1px solid var(--linha);
-  border-bottom: 0;
 }
 .workflow { position: relative; overflow: hidden; }
 .workflow-digibusca {
