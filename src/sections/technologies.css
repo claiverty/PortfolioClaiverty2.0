@@ -1,0 +1,100 @@
+.technologies {
+  --technology-line: color-mix(in srgb, var(--tinta) 12%, transparent);
+  padding-block: clamp(3rem, 5.5vw, 5.25rem);
+}
+
+.technology-heading h2 {
+  margin: 0;
+  font-size: clamp(2.25rem, 3.5vw, 3.5rem);
+}
+
+.technologies-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.technology-layout-grid .technology-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: clamp(2rem, 4vw, 3.25rem);
+}
+
+.technology-summary { text-align: right; }
+.technology-summary p:last-child { margin-top: .3rem; color: var(--tinta-3); }
+
+.technology-area {
+  min-width: 0;
+  padding: clamp(1.25rem, 3vw, 2.25rem);
+  border-top: 1px solid var(--technology-line);
+}
+
+.technology-layout-grid .technology-area:where(:not(:nth-child(3n))) {
+  border-right: 1px solid var(--technology-line);
+}
+
+.technology-layout-grid .technology-area:where(:nth-child(n + 4)) {
+  border-bottom: 1px solid var(--technology-line);
+}
+
+.technology-area-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  margin-bottom: .8rem;
+}
+
+.technology-icon {
+  flex: none;
+  color: var(--tinta);
+}
+
+.technology-area h3 {
+  font: 600 1.05rem/1.25 var(--fonte-texto);
+  letter-spacing: -.025em;
+}
+
+.technology-area ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .2rem 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: .9rem;
+  line-height: 1.55;
+  color: var(--tinta-3);
+}
+
+.technology-area li:not(:last-child)::after {
+  content: " · ";
+  white-space: pre;
+}
+
+@media (max-width: 680px) {
+  .technology-layout-grid .technology-heading { flex-direction: column; align-items: start; }
+  .technology-summary { text-align: left; }
+
+  .technology-layout-grid .technologies-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .technology-layout-grid .technology-area {
+    border-right: 0;
+    border-bottom: 0;
+  }
+
+  .technology-layout-grid .technology-area:nth-child(odd) {
+    border-right: 1px solid var(--technology-line);
+  }
+
+  .technology-layout-grid .technology-area:nth-child(n + 5) {
+    border-bottom: 1px solid var(--technology-line);
+  }
+
+  .technology-area { padding: 1rem .65rem; }
+
+  .technology-icon { width: 19px; height: 19px; }
+}

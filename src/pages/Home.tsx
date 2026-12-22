@@ -4,12 +4,14 @@ import { lang, route, t } from '../lib/site';
 import { Hero } from '../sections/Hero';
 import { About } from '../sections/About';
 import { Journey } from '../sections/Journey';
+import { Technologies } from '../sections/Technologies';
 
 export function Home() {
   return <>
     <Hero />
     <About />
     <Journey />
+    <Technologies />
     <section className="work" id="projetos" aria-labelledby="work-title">
       <div className="wrap section">
         <header className="work-heading"><h2 id="work-title">{t.work}<span>.</span></h2><p className="mono">{lang === 'pt' ? 'Software e IA em produção' : 'Software and AI in production'}</p></header>
